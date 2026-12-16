@@ -2,8 +2,8 @@ const express = require('express');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
-
 const router = express.Router();
+const{ protect }=require('../middleware/auth');
 
 router.post('/register', async (req, res) => {
   try {
@@ -75,6 +75,10 @@ router.post('/login', async (req, res) => {
     console.log(err);
     res.status(500).json({ message: err.message });
   }
+});
+  router.get('/me', protect, (req, res) => {
+  res.json(req.user);
+
 });
 
 
