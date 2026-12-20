@@ -44,7 +44,7 @@ const ComplaintSchema=new mongoose.Schema({
         required:[true,'Location is required'],
         trim:true,
     },
-    Status:{
+    status:{
         type:String,
         enum:['Reported','In Progress','Resolved','Rejected'],
         default:'Reported'
