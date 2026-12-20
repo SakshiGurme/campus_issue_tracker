@@ -5,7 +5,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import NewComplaint from './pages/NewComplaint';
 import MyComplaints from './pages/MyComplaints';
-
+import AdminDashboard from './pages/AdminDashboard';
 function StudentDashboard() {
   return (
     <div>
@@ -17,9 +17,7 @@ function StudentDashboard() {
   );
 }
 
-function AdminDashboard() {
-  return <h1>Admin Dashboard</h1>;
-}
+
 
 export default function App() {
   return (
@@ -60,7 +58,7 @@ export default function App() {
           path="/admin"
           element={
             <ProtectedRoute role="admin">
-              <AdminDashboard />
+              <AdminDashboard/>
             </ProtectedRoute>
           }
         />
