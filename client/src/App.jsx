@@ -1,18 +1,20 @@
-import { Route, Routes } from 'react-router-dom';
+import { Link, Navigate, Route, Routes } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 import Login from './pages/Login';
-
-function Register() {
-  return <h1>Register</h1>;
-}
+import Register from './pages/Register';
+import NewComplaint from './pages/NewComplaint';
+import MyComplaints from './pages/MyComplaints';
 
 function StudentDashboard() {
-  return <h1>Student Dashboard</h1>;
-}
-
-function NewComplaint() {
-  return <h1>New Complaint</h1>;
+  return (
+    <div>
+      <h1>Student Dashboard</h1>
+      <Link to="/new-complaint">New Complaint</Link>
+      <br />
+      <Link to="/my-complaints">My Complaints</Link>
+    </div>
+  );
 }
 
 function AdminDashboard() {
@@ -25,8 +27,10 @@ export default function App() {
       <Navbar />
 
       <Routes>
+        <Route path="/" element={<Navigate to="/login" replace />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+
         <Route
           path="/dashboard"
           element={
@@ -44,6 +48,15 @@ export default function App() {
           }
         />
         <Route
+          path="/my-complaints"
+          element={
+            <ProtectedRoute role="student">
+              <MyComplaints />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
           path="/admin"
           element={
             <ProtectedRoute role="admin">
@@ -51,6 +64,7 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+
         <Route path="*" element={<h1>Page not found</h1>} />
       </Routes>
     </>

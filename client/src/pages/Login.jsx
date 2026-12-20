@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api/axios';
@@ -53,6 +54,9 @@ export default function Login() {
       {error && <p role="alert">{error}</p>}
 
       <button type="submit">Login</button>
+      <p>
+  <Link to="/register">Register</Link>
+</p>
     </form>
   );
 }
