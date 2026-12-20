@@ -1,10 +1,15 @@
 import { useState } from 'react';
-import api from '../api/axios'; 
+import { useNavigate } from 'react-router-dom';
+import api from '../api/axios';
+import { useAuth } from '../context/AuthContext';
 
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+
+  const { login } = useAuth();
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -12,9 +17,10 @@ export default function Login() {
 
     try {
       const res = await api.post('/auth/login', { email, password });
-      localStorage.setItem('token', res.data.token);
-      localStorage.setItem('user', JSON.stringify(res.data.user));
-      console.log(res.data);
+      login(res.data.token, res.data.user);
+      navigate(res.data.user?.role === 'admin' ? '/admin' : '/dashboard', {
+        replace: true,
+      });
     } catch (err) {
       setError(err.response?.data?.message || 'Login failed');
     }
